@@ -69,7 +69,12 @@ export const CAccordion = ({ status, color, tasks, id_subProject }: CAccordionPr
                 <div className='flex items-center'>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1-content" id="panel1-header" className=" py-1 ">
                         <div className='flex items-center justify-between rounded-lg w-full'>
-                            <h1 className={`bg-[${color}] text-white w-fit px-3 py-2 rounded-lg font-semibold text-sm sm:text-base`}>{status}</h1>
+                            <h1 
+                                className="text-white w-fit px-3 py-2 rounded-lg font-semibold text-sm sm:text-base"
+                                style={{ backgroundColor: color }}
+                            >
+                                {status}
+                            </h1>
                             <Typography className='text-xs sm:text-xs font-light ml-4 text-gray-400'>
                                 {tasks ? tasks.length : 0} Tareas
                             </Typography>
@@ -115,7 +120,12 @@ export const CAccordion = ({ status, color, tasks, id_subProject }: CAccordionPr
                                             </div>
 
                                             <div className="flex justify-end">
-                                                <span className={`bg-[${color}] text-white px-2 py-1 rounded text-xs font-medium`}>{task.status}</span>
+                                                <span 
+                                                    className="text-white px-2 py-1 rounded text-xs font-medium"
+                                                    style={{ backgroundColor: color }}
+                                                >
+                                                    {task.status}
+                                                </span>
                                             </div>
                                         </div>
 
@@ -143,7 +153,12 @@ export const CAccordion = ({ status, color, tasks, id_subProject }: CAccordionPr
                                                 {task.priority}
                                             </p>
                                             <p className='text-xs lg:text-sm min-w-fit font-medium'>{task.points} pts.</p>
-                                            <span className={`bg-[${color}] text-white px-3 py-1 rounded-lg text-xs lg:text-sm font-medium min-w-fit`}>{task.status}</span>
+                                            <span 
+                                                className="text-white px-3 py-1 rounded-lg text-xs lg:text-sm font-medium min-w-fit"
+                                                style={{ backgroundColor: color }}
+                                            >
+                                                {task.status}
+                                            </span>
                                         </div>
                                     </div>
                                 </React.Fragment>

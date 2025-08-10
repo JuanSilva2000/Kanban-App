@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation"
 import { createClient } from "./supabase"
 
+
 export async function getProfile() {
+  'use server'
   const supabase = await createClient()
 
   const { data: { user } } = await supabase.auth.getUser()

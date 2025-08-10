@@ -35,7 +35,6 @@ const WrapperTask = ({ tasks, profile, id_subProject }: WrapperProps) => {
   return (
     <div className='flex flex-col items-center justify-center px-4 sm:px-6 lg:px-10 gap-2 w-full max-w-7xl mx-auto'>
       <CAccordion status='Completado' color={statusColors['Completado']} tasks={allTasks['Completado']} id_subProject={id_subProject} />
-
       <CAccordion status='En QA' color={statusColors['En QA']} tasks={allTasks['En QA']} id_subProject={id_subProject} />
       <CAccordion status='En curso' color={statusColors['En curso']} tasks={allTasks['En curso']} id_subProject={id_subProject} />
       <CAccordion status='Pendiente' color={statusColors['Pendiente']} tasks={allTasks['Pendiente']} id_subProject={id_subProject} />

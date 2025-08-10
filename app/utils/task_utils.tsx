@@ -1,6 +1,7 @@
-import {createSupabaseClient} from './supabaseClient'
+import { createSupabaseClient } from './supabaseClient'
+import { getProfile } from './utils';
 
-export async function updateTask(taskId: number, updatedData: {    
+export async function updateTask(taskId: number, updatedData: {
   name?: string;
   description?: string;
   status?: string;
@@ -10,7 +11,7 @@ export async function updateTask(taskId: number, updatedData: {
   user_assigned?: string;
 }) {
   const supabase = createSupabaseClient()
-  
+
   const formData = {
     name: updatedData.name,
     description: updatedData.description,
@@ -26,7 +27,7 @@ export async function updateTask(taskId: number, updatedData: {
     .update(formData)
     .eq('id', taskId)
     .select()
-    
+
   if (error) {
     console.error('Error updating task:', error)
     return { success: false, error }
@@ -61,9 +62,9 @@ export async function updateTask(taskId: number, updatedData: {
       // Crear nueva asignación
       const { error: insertError } = await supabase
         .from('task_assignments')
-        .insert({ 
-          task_id: taskId, 
-          user_id: updatedData.user_assigned 
+        .insert({
+          task_id: taskId,
+          user_id: updatedData.user_assigned
         })
 
       if (insertError) {
@@ -100,7 +101,7 @@ export async function addTask(newTask: {
 }) {
   const supabase = createSupabaseClient()
   const randomId = Math.floor(Math.random() * 2000000000) + 1
-  
+
   const task_new = {
     id: randomId,
     code: newTask.code,
@@ -188,4 +189,76 @@ export async function getAllProfiles() {
   }
 
   return profiles
+}
+
+export async function updateProfile(formData: {
+  email: string,
+  first_name: string,
+  last_name: string,
+  username: string,
+  confirmPassword?: string,
+  currentPassword?: string,
+  newPassword?: string
+}, email: string, userId: string, shouldChangePassword: boolean = false) {
+
+  console.log('Updating profile with data:', formData);
+  console.log('User email:', email);
+  console.log('Should change password:', shouldChangePassword);
+  
+  const supabase = createSupabaseClient()
+
+  // Solo procesar cambio de contraseña si shouldChangePassword es true
+  if (shouldChangePassword) {
+    // Verificar que todos los campos de contraseña estén presentes
+    if (!formData.currentPassword || !formData.newPassword || !formData.confirmPassword) {
+      return { success: false, message: 'Todos los campos de contraseña son requeridos para cambiar la contraseña' }
+    }
+
+    // Verificar que las nuevas contraseñas coincidan
+    if (formData.newPassword !== formData.confirmPassword) {
+      return { success: false, message: 'Las nuevas contraseñas no coinciden' }
+    }
+
+    // Verificar la contraseña actual
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email,
+      password: formData.currentPassword
+    })
+
+    if (signInError) {
+      return { success: false, message: 'Contraseña actual incorrecta' }
+    }
+
+    // Actualizar la contraseña
+    const { error: updateError } = await supabase.auth.updateUser({
+      email: formData.email,
+      password: formData.newPassword
+    })
+
+    if (updateError) {
+      return { success: false, message: updateError.message }
+    }
+  }
+
+  // Actualizar los datos del perfil (siempre se ejecuta)
+  const { data: profileData, error: profileError } = await supabase
+    .from('profiles')
+    .update({
+      email: formData.email,
+      first_name: formData.first_name,
+      last_name: formData.last_name,
+      username: formData.username
+    })
+    .eq('id', userId)
+    .select()
+
+  if (profileError) {
+    return { success: false, message: profileError.message }
+  }
+
+  const successMessage = shouldChangePassword 
+    ? 'Perfil y contraseña actualizados correctamente'
+    : 'Perfil actualizado correctamente';
+
+  return { success: true, data: profileData, message: successMessage }
 }

@@ -4,6 +4,7 @@ import PersonRoundedIcon from '@mui/icons-material/PersonRounded';
 import BrightnessLowRoundedIcon from '@mui/icons-material/BrightnessLowRounded';
 import React, { Suspense } from 'react'
 import BLogout from './BLogut';
+import Link from 'next/link';
 
 interface Profile {
     username?: string;
@@ -47,20 +48,22 @@ export const Header: React.FC<Header> = ({ profile, showTitle }) => {
         >
             <List>
                 {['Perfil', 'Configuración'].map((text, index) => (
-                    <ListItem key={text} disablePadding sx={{ color: 'black' }}>
-                        <ListItemButton sx={{ '&:hover': { bgcolor: '#b5b5b5ff' } }}>
-                            <ListItemIcon>
-                                {index % 2 === 0 ?
-                                    <PersonRoundedIcon sx={{ color: '#2f345eff' }} /> :
-                                    <BrightnessLowRoundedIcon sx={{ color: '#2f345eff' }} />
-                                }
-                            </ListItemIcon>
-                            <ListItemText
-                                primary={text}
-                                sx={{ color: '#2f345eff' }}
-                            />
-                        </ListItemButton>
-                    </ListItem>
+                    <Link href={`/profile/${text}`} key={index}>
+                        <ListItem key={text} disablePadding sx={{ color: 'black' }}>
+                            <ListItemButton sx={{ '&:hover': { bgcolor: '#b5b5b5ff' } }}>
+                                <ListItemIcon>
+                                    {index % 2 === 0 ?
+                                        <PersonRoundedIcon sx={{ color: '#2f345eff' }} /> :
+                                        <BrightnessLowRoundedIcon sx={{ color: '#2f345eff' }} />
+                                    }
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={text}
+                                    sx={{ color: '#2f345eff' }}
+                                />
+                            </ListItemButton>
+                        </ListItem>
+                    </Link>
                 ))}
             </List>
             <Divider sx={{ bgcolor: '#2f345eff' }} />
